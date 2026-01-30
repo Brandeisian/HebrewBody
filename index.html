@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Hebrew Body Parts - Interactive Anatomy</title>
+    <meta name="description" content="Learn Hebrew body parts through an interactive visual experience. Click on any body part to discover its Hebrew name.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>לִמּוּד עִבְרִית</h1>
+            <p class="subtitle">Interactive Hebrew Body Parts</p>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-wrapper">
+                <svg id="body-svg" viewBox="0 0 400 800" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Head -->
+                    <ellipse id="head" cx="200" cy="90" rx="50" ry="60" class="body-part" data-hebrew="רֹאשׁ" data-transliteration="Rosh" data-english="Head"/>
+                    
+                    <!-- Hair -->
+                    <path id="hair" d="M 150 50 Q 150 30, 170 25 Q 190 20, 200 20 Q 210 20, 230 25 Q 250 30, 250 50 Z" class="body-part" data-hebrew="שֵׂעָר" data-transliteration="Se'ar" data-english="Hair"/>
+                    
+                    <!-- Forehead -->
+                    <rect id="forehead" x="175" y="55" width="50" height="20" class="body-part" data-hebrew="מֵצַח" data-transliteration="Metzach" data-english="Forehead"/>
+                    
+                    <!-- Left Eye -->
+                    <ellipse id="left-eye" cx="180" cy="85" rx="8" ry="6" class="body-part facial-feature" data-hebrew="עַיִן" data-transliteration="Ayin" data-english="Eye"/>
+                    
+                    <!-- Right Eye -->
+                    <ellipse id="right-eye" cx="220" cy="85" rx="8" ry="6" class="body-part facial-feature" data-hebrew="עַיִן" data-transliteration="Ayin" data-english="Eye"/>
+                    
+                    <!-- Left Ear -->
+                    <ellipse id="left-ear" cx="150" cy="90" rx="8" ry="15" class="body-part facial-feature" data-hebrew="אֹזֶן" data-transliteration="Ozen" data-english="Ear"/>
+                    
+                    <!-- Right Ear -->
+                    <ellipse id="right-ear" cx="250" cy="90" rx="8" ry="15" class="body-part facial-feature" data-hebrew="אֹזֶן" data-transliteration="Ozen" data-english="Ear"/>
+                    
+                    <!-- Nose -->
+                    <path id="nose" d="M 200 95 L 195 110 L 205 110 Z" class="body-part facial-feature" data-hebrew="אַף" data-transliteration="Af" data-english="Nose"/>
+                    
+                    <!-- Mouth -->
+                    <ellipse id="mouth" cx="200" cy="120" rx="15" ry="8" class="body-part facial-feature" data-hebrew="פֶּה" data-transliteration="Peh" data-english="Mouth"/>
+                    
+                    <!-- Teeth -->
+                    <rect id="teeth" x="192" y="118" width="16" height="4" class="body-part facial-feature" data-hebrew="שִׁנַּיִם" data-transliteration="Shinayim" data-english="Teeth"/>
+                    
+                    <!-- Tongue -->
+                    <ellipse id="tongue" cx="200" cy="124" rx="8" ry="4" class="body-part facial-feature" data-hebrew="לָשׁוֹן" data-transliteration="Lashon" data-english="Tongue"/>
+                    
+                    <!-- Chin -->
+                    <ellipse id="chin" cx="200" cy="138" rx="25" ry="12" class="body-part" data-hebrew="סַנְטֵר" data-transliteration="Santer" data-english="Chin"/>
+                    
+                    <!-- Neck -->
+                    <rect id="neck" x="180" y="150" width="40" height="40" class="body-part" data-hebrew="צַוָּאר" data-transliteration="Tzavar" data-english="Neck"/>
+                    
+                    <!-- Shoulders -->
+                    <rect id="left-shoulder" x="120" y="190" width="60" height="30" class="body-part" data-hebrew="כָּתֵף" data-transliteration="Katef" data-english="Shoulder"/>
+                    <rect id="right-shoulder" x="220" y="190" width="60" height="30" class="body-part" data-hebrew="כָּתֵף" data-transliteration="Katef" data-english="Shoulder"/>
+                    
+                    <!-- Chest -->
+                    <rect id="chest" x="160" y="190" width="80" height="70" class="body-part" data-hebrew="חָזֶה" data-transliteration="Chazeh" data-english="Chest"/>
+                    
+                    <!-- Back -->
+                    <rect id="back" x="165" y="195" width="70" height="100" class="body-part" data-hebrew="גַּב" data-transliteration="Gav" data-english="Back"/>
+                    
+                    <!-- Stomach/Belly -->
+                    <ellipse id="stomach" cx="200" cy="310" rx="45" ry="50" class="body-part" data-hebrew="בֶּטֶן" data-transliteration="Beten" data-english="Stomach"/>
+                    
+                    <!-- Left Arm -->
+                    <rect id="left-arm" x="100" y="220" width="20" height="100" class="body-part" data-hebrew="זְרוֹעַ" data-transliteration="Zro'a" data-english="Arm"/>
+                    
+                    <!-- Right Arm -->
+                    <rect id="right-arm" x="280" y="220" width="20" height="100" class="body-part" data-hebrew="זְרוֹעַ" data-transliteration="Zro'a" data-english="Arm"/>
+                    
+                    <!-- Left Elbow -->
+                    <circle id="left-elbow" cx="110" cy="280" r="12" class="body-part" data-hebrew="מַרְפֵּק" data-transliteration="Marpeik" data-english="Elbow"/>
+                    
+                    <!-- Right Elbow -->
+                    <circle id="right-elbow" cx="290" cy="280" r="12" class="body-part" data-hebrew="מַרְפֵּק" data-transliteration="Marpeik" data-english="Elbow"/>
+                    
+                    <!-- Left Hand -->
+                    <ellipse id="left-hand" cx="110" cy="350" rx="15" ry="25" class="body-part" data-hebrew="יָד" data-transliteration="Yad" data-english="Hand"/>
+                    
+                    <!-- Right Hand -->
+                    <ellipse id="right-hand" cx="290" cy="350" rx="15" ry="25" class="body-part" data-hebrew="יָד" data-transliteration="Yad" data-english="Hand"/>
+                    
+                    <!-- Left Fingers -->
+                    <g id="left-fingers" class="body-part" data-hebrew="אֶצְבָּעוֹת" data-transliteration="Etzba'ot" data-english="Fingers">
+                        <rect x="100" y="375" width="3" height="15" rx="1.5"/>
+                        <rect x="105" y="375" width="3" height="18" rx="1.5"/>
+                        <rect x="110" y="375" width="3" height="17" rx="1.5"/>
+                        <rect x="115" y="375" width="3" height="16" rx="1.5"/>
+                        <rect x="120" y="375" width="3" height="13" rx="1.5"/>
+                    </g>
+                    
+                    <!-- Right Fingers -->
+                    <g id="right-fingers" class="body-part" data-hebrew="אֶצְבָּעוֹת" data-transliteration="Etzba'ot" data-english="Fingers">
+                        <rect x="277" y="375" width="3" height="13" rx="1.5"/>
+                        <rect x="282" y="375" width="3" height="16" rx="1.5"/>
+                        <rect x="287" y="375" width="3" height="17" rx="1.5"/>
+                        <rect x="292" y="375" width="3" height="18" rx="1.5"/>
+                        <rect x="297" y="375" width="3" height="15" rx="1.5"/>
+                    </g>
+                    
+                    <!-- Waist/Hip -->
+                    <rect id="waist" x="170" y="360" width="60" height="30" class="body-part" data-hebrew="מָתְנַיִם" data-transliteration="Motnayim" data-english="Waist"/>
+                    
+                    <!-- Left Leg -->
+                    <rect id="left-leg" x="160" y="390" width="35" height="220" class="body-part" data-hebrew="רֶגֶל" data-transliteration="Regel" data-english="Leg"/>
+                    
+                    <!-- Right Leg -->
+                    <rect id="right-leg" x="205" y="390" width="35" height="220" class="body-part" data-hebrew="רֶגֶל" data-transliteration="Regel" data-english="Leg"/>
+                    
+                    <!-- Left Knee -->
+                    <circle id="left-knee" cx="177" cy="510" r="15" class="body-part" data-hebrew="בֶּרֶךְ" data-transliteration="Berekh" data-english="Knee"/>
+                    
+                    <!-- Right Knee -->
+                    <circle id="right-knee" cx="223" cy="510" r="15" class="body-part" data-hebrew="בֶּרֶךְ" data-transliteration="Berekh" data-english="Knee"/>
+                    
+                    <!-- Left Foot -->
+                    <ellipse id="left-foot" cx="177" cy="635" rx="20" ry="30" class="body-part" data-hebrew="כַּף רֶגֶל" data-transliteration="Kaf Regel" data-english="Foot"/>
+                    
+                    <!-- Right Foot -->
+                    <ellipse id="right-foot" cx="223" cy="635" rx="20" ry="30" class="body-part" data-hebrew="כַּף רֶגֶל" data-transliteration="Kaf Regel" data-english="Foot"/>
+                    
+                    <!-- Heart (internal) -->
+                    <path id="heart" d="M 200 230 L 190 220 Q 185 210, 195 205 Q 200 210, 200 215 Q 200 210, 205 205 Q 215 210, 210 220 Z" class="body-part internal" data-hebrew="לֵב" data-transliteration="Lev" data-english="Heart"/>
+                </svg>
+            </div>
+
+            <div class="info-panel">
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="learned-count">0</span>
+                        <span class="stat-label">Words Learned</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">30+</span>
+                        <span class="stat-label">Total Parts</span>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h2>How to Use</h2>
+                    <p>Click on any body part to learn its Hebrew name!</p>
+                    <ul>
+                        <li>🎯 Click to reveal Hebrew words</li>
+                        <li>🔊 See transliteration for pronunciation</li>
+                        <li>📚 Track your learning progress</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="popup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="hebrew-word" id="hebrew-text">רֹאשׁ</div>
+            <div class="transliteration" id="transliteration-text">Rosh</div>
+            <div class="english-word" id="english-text">Head</div>
+            <button class="pronunciation-btn" id="hear-btn">
+                <span>🔊</span> Hear It
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

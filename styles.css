@@ -1,0 +1,537 @@
+/* ============================================
+   DESIGN SYSTEM & CSS VARIABLES
+   ============================================ */
+:root {
+    /* Color Palette */
+    --color-primary: hsl(210, 100%, 56%);
+    --color-primary-dark: hsl(210, 100%, 45%);
+    --color-secondary: hsl(280, 60%, 60%);
+    --color-accent: hsl(45, 100%, 60%);
+    --color-success: hsl(142, 71%, 45%);
+    
+    /* Backgrounds */
+    --bg-gradient: linear-gradient(135deg, hsl(210, 100%, 96%) 0%, hsl(280, 100%, 98%) 100%);
+    --bg-dark: hsl(220, 30%, 10%);
+    --bg-card: hsla(0, 0%, 100%, 0.9);
+    --bg-glass: hsla(0, 0%, 100%, 0.7);
+    
+    /* Text Colors */
+    --text-primary: hsl(220, 30%, 15%);
+    --text-secondary: hsl(220, 20%, 40%);
+    --text-hebrew: hsl(280, 60%, 35%);
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsla(220, 30%, 20%, 0.08);
+    --shadow-md: 0 4px 16px hsla(220, 30%, 20%, 0.12);
+    --shadow-lg: 0 8px 32px hsla(220, 30%, 20%, 0.16);
+    --shadow-xl: 0 16px 48px hsla(220, 30%, 20%, 0.24);
+    
+    /* Typography */
+    --font-primary: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-hebrew: 'Frank Ruhl Libre', 'Assistant', serif;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, hsla(210, 100%, 70%, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, hsla(280, 100%, 70%, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, hsla(180, 100%, 70%, 0.08) 0%, transparent 50%);
+    animation: backgroundPulse 20s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes backgroundPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+}
+
+header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    animation: slideDown 0.6s var(--transition-slow);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header h1 {
+    font-family: var(--font-hebrew);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-xs);
+    text-shadow: 0 2px 20px hsla(210, 100%, 56%, 0.3);
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: var(--spacing-xl);
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   SVG CANVAS
+   ============================================ */
+.canvas-wrapper {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInScale 0.7s var(--transition-slow);
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.canvas-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        hsla(210, 100%, 70%, 0.05) 50%,
+        transparent 70%
+    );
+    animation: shimmer 3s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+#body-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 12px hsla(220, 30%, 20%, 0.1));
+}
+
+/* ============================================
+   BODY PARTS - INTERACTIVE ELEMENTS
+   ============================================ */
+.body-part {
+    fill: hsla(210, 80%, 85%, 0.6);
+    stroke: hsl(210, 100%, 56%);
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    transform-origin: center;
+}
+
+.body-part:hover {
+    fill: hsla(210, 100%, 70%, 0.8);
+    stroke: hsl(210, 100%, 45%);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 12px hsla(210, 100%, 56%, 0.6));
+    transform: scale(1.05);
+}
+
+.body-part:active {
+    transform: scale(0.98);
+}
+
+.body-part.clicked {
+    fill: hsla(142, 71%, 65%, 0.7);
+    stroke: hsl(142, 71%, 45%);
+    animation: pulse 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.facial-feature {
+    fill: hsla(280, 60%, 75%, 0.6);
+    stroke: hsl(280, 60%, 60%);
+}
+
+.facial-feature:hover {
+    fill: hsla(280, 80%, 65%, 0.8);
+    stroke: hsl(280, 80%, 50%);
+}
+
+.internal {
+    fill: hsla(0, 70%, 70%, 0.5);
+    stroke: hsl(0, 70%, 50%);
+}
+
+.internal:hover {
+    fill: hsla(0, 80%, 60%, 0.7);
+}
+
+/* ============================================
+   INFO PANEL
+   ============================================ */
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    animation: slideInRight 0.8s var(--transition-slow);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.stats {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.stat-item {
+    text-align: center;
+    padding: var(--spacing-md);
+    background: linear-gradient(135deg, hsla(210, 100%, 96%, 0.8), hsla(280, 100%, 98%, 0.8));
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-base);
+}
+
+.stat-item:hover {
+    transform: translateY(-4px);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.instructions {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.instructions h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.instructions p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.instructions ul {
+    list-style: none;
+    padding: 0;
+}
+
+.instructions li {
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+    background: hsla(210, 100%, 96%, 0.5);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    transition: all var(--transition-base);
+}
+
+.instructions li:hover {
+    background: hsla(210, 100%, 92%, 0.8);
+    transform: translateX(4px);
+}
+
+/* ============================================
+   MODAL/POPUP
+   ============================================ */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: hsla(220, 30%, 10%, 0.8);
+    backdrop-filter: blur(8px);
+    animation: fadeIn var(--transition-base);
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, hsl(0, 0%, 100%) 0%, hsl(210, 100%, 98%) 100%);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    text-align: center;
+    position: relative;
+    min-width: 400px;
+    max-width: 90vw;
+    animation: modalSlideIn 0.4s var(--transition-slow);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    font-size: 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all var(--transition-base);
+    background: hsla(0, 0%, 0%, 0.05);
+}
+
+.close-btn:hover {
+    background: hsla(0, 0%, 0%, 0.1);
+    color: var(--text-primary);
+    transform: rotate(90deg);
+}
+
+.hebrew-word {
+    font-family: var(--font-hebrew);
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 700;
+    color: var(--text-hebrew);
+    margin: var(--spacing-md) 0;
+    text-shadow: 0 4px 20px hsla(280, 60%, 60%, 0.3);
+    animation: hebrewFloat 1s ease-out;
+}
+
+@keyframes hebrewFloat {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.transliteration {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 300;
+}
+
+.english-word {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 500;
+}
+
+.pronunciation-btn {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+    border: none;
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 1.125rem;
+    font-weight: 600;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-primary);
+}
+
+.pronunciation-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, var(--color-primary-dark), hsl(210, 100%, 40%));
+}
+
+.pronunciation-btn:active {
+    transform: translateY(0);
+}
+
+.pronunciation-btn span {
+    font-size: 1.5rem;
+    margin-right: var(--spacing-xs);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--spacing-md);
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        min-width: auto;
+        padding: var(--spacing-lg);
+    }
+    
+    .hebrew-word {
+        font-size: 3rem;
+    }
+}
+
+/* ============================================
+   UTILITY ANIMATIONS
+   ============================================ */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.bounce {
+    animation: bounce 0.6s ease-in-out;
+}
